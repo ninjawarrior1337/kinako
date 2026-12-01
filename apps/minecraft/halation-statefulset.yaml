@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: halation-minecraft
+spec:
+  serviceName: halation-minecraft
+  podManagementPolicy: OrderedReady
+  selector:
+    matchLabels:
+      app: halation-minecraft
+  template:
+    metadata:
+      labels:
+        app: halation-minecraft
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - env:
+            - name: EULA
+              value: "TRUE"
+            - name: TYPE
+              value: NEOFORGE
+            - name: VERSION
+              value: "1.21.1"
+            - name: NEOFORGE_VERSION
+              value: "21.1.268"
+            # Mods are synced from the packwiz pack on every start (server-side mods only).
+            - name: PACKWIZ_URL
+              value: https://git.treelar.xyz/ninjawarrior1337/create-halation/raw/branch/main/pack.toml
+            - name: SEED
+              value: "4257420977261868257"
+            - name: SPAWN_PROTECTION
+              value: "0"
+            - name: OPS
+              value: ninjawarrior1337
+            # Aikar's G1GC flags; itzg sets -Xms/-Xmx from MEMORY.
+            - name: USE_AIKAR_FLAGS
+              value: "true"
+            - name: MEMORY
+              value: "5G"
+            - name: MC_PORT
+              value: "25565"
+            # CVE-2026-114938 (Java4Shell): AVX-512 Base64 intrinsic OOB write.
+            # Drop this once the image ships a patched JDK (17.0.21.1 / 21.0.13.1 / 25.0.5.1+).
+            - name: JVM_XX_OPTS
+              value: "-XX:-UseBASE64Intrinsics"
+          image: ghcr.io/itzg/minecraft-server:2026.11.1-java25
+          name: mc
+          ports:
+            - containerPort: 25565
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          stdin: true
+          tty: true
+          volumeMounts:
+            - mountPath: /data
+              name: mc-data
+            - mountPath: /tmp
+              name: tmp
+          resources:
+            requests:
+              memory: "5.5Gi"
+              cpu: "1"
+            limits:
+              memory: "6.5Gi"
+              cpu: "4"
+          # Modded first boot downloads NeoForge + mods and generates the world.
+          startupProbe:
+            exec:
+              command:
+                - mc-health
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            failureThreshold: 60
+            successThreshold: 1
+            timeoutSeconds: 30
+          readinessProbe:
+            exec:
+              command:
+                - mc-health
+            periodSeconds: 10
+            failureThreshold: 3
+            successThreshold: 1
+            timeoutSeconds: 30
+          livenessProbe:
+            exec:
+              command:
+                - mc-health
+            periodSeconds: 10
+            failureThreshold: 3
+            successThreshold: 1
+            timeoutSeconds: 30
+      restartPolicy: Always
+      volumes:
+        - name: mc-data
+          persistentVolumeClaim:
+            claimName: halation-data
+        - name: tmp
+          emptyDir: {}

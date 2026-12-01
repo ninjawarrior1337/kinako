@@ -4,3 +4,7 @@ resources:
   - ./mc-service.yaml
   - ./mc-router.yaml
   - ./mc-netpol.yaml
+  - ./halation-pvc.yaml
+  - ./halation-statefulset.yaml
+  - ./halation-service.yaml
+  - ./halation-netpol.yaml
