@@ -38,7 +38,7 @@ path/to/secret.yaml        ← SOPS-encrypted, in git
 ## Tailscale Funnel
 
 - `tailscale.com/funnel: "true"` only works on a standalone Tailscale Ingress. Do **not** combine it with `tailscale.com/proxy-group`: the operator's ProxyGroup ingress reconciler ignores the funnel annotation, so the Ingress stays tailnet-only.
-- Funnel Ingresses (e.g. `apps/uptime-kuma/ingress.yaml`, `apps/executor/ingress.yaml`) need only `ingressClassName: tailscale`, the funnel annotation, and a `tls.hosts` entry.
+- Funnel Ingresses (e.g. `apps/executor/ingress.yaml`) need only `ingressClassName: tailscale`, the funnel annotation, and a `tls.hosts` entry.
 - The tailnet ACL must grant the `funnel` node attribute to `tag:k8s` (`autogroup:member` doesn't cover tagged devices).
 - **Migrating an Ingress off a ProxyGroup** (removing `tailscale.com/proxy-group`) leaves stale state that breaks the new standalone proxy. Before/after the switch, clean up:
   1. Delete the leftover cert secret `<host>.tail5158.ts.net` in the `tailscale` namespace. It keeps the `tailscale.com/parent-resource=<name>` labels, so the operator counts it as a child of the new proxy and fails with `failed to create or get API key secret: input does not match format`. Delete it by name, not by label.
