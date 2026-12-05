@@ -8,4 +8,4 @@ resources:
 
 images:
   - name: docker.io/louislam/uptime-kuma
-    newTag: "2.4.0"
+    newTag: "2.5.13"
