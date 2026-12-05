@@ -7,5 +7,5 @@ resources:
   - ./ingress.yaml
 
 images:
-  - name: vaultwarden/server
-    newTag: latest
+  - name: docker.io/vaultwarden/server
+    newTag: "1.37.5"

@@ -3,3 +3,7 @@ resources:
   - ./ollama-deployment.yaml
   - ./ollama-service.yaml
   - ./ingress.yaml
+
+images:
+  - name: docker.io/ollama/ollama
+    newTag: "0.40.21"

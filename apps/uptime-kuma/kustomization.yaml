@@ -7,5 +7,5 @@ resources:
   - ./ingress.yaml
 
 images:
-  - name: louislam/uptime-kuma
-    newTag: "2"
+  - name: docker.io/louislam/uptime-kuma
+    newTag: "2.4.0"

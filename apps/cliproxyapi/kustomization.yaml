@@ -4,3 +4,7 @@ resources:
   - ./deployment.yaml
   - ./service.yaml
   - ./ingress.yaml
+
+images:
+  - name: docker.io/eceasy/cli-proxy-api
+    newTag: "v8.1.15"

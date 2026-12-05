@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: valkey
-          image: docker.io/valkey/valkey:9
+          image: docker.io/valkey/valkey
           ports:
             - containerPort: 6379
               name: redis

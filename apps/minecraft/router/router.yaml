@@ -68,7 +68,7 @@ spec:
     spec:
       serviceAccountName: mc-router
       containers:
-      - image: itzg/mc-router:latest
+      - image: itzg/mc-router
         name: mc-router
         args:
           - "--api-binding"

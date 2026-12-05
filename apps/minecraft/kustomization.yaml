@@ -2,3 +2,9 @@ resources:
   - ./router
   - ./vanilla
   - ./halation
+
+images:
+  - name: ghcr.io/itzg/minecraft-server
+    newTag: "2026.11.1-java25"
+  - name: itzg/mc-router
+    newTag: "1.57.2"

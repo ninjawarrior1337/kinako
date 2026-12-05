@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: vaultwarden
-          image: docker.io/vaultwarden/server:latest
+          image: docker.io/vaultwarden/server
           ports:
             - containerPort: 80
               name: http
