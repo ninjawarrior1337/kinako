@@ -185,6 +185,8 @@ metadata:
   name: prometheus
   annotations:
     configmap.reloader.stakater.com/reload: prometheus-config
+    # Temporary: recreate the object so Flux can switch RollingUpdate -> Recreate. Remove afterwards.
+    kustomize.toolkit.fluxcd.io/force: enabled
 spec:
   strategy:
     type: Recreate

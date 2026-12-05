@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: immich-server
+  annotations:
+    # Temporary: recreate the object so Flux can switch RollingUpdate -> Recreate. Remove afterwards.
+    kustomize.toolkit.fluxcd.io/force: enabled
   labels:
     app: immich-server
 spec:
