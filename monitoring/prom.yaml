@@ -186,6 +186,8 @@ metadata:
   annotations:
     configmap.reloader.stakater.com/reload: prometheus-config
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:
