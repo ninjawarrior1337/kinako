@@ -7,4 +7,4 @@ images:
   - name: ghcr.io/itzg/minecraft-server
     newTag: "2026.12.0-java25"
   - name: itzg/mc-router
-    newTag: "1.57.3"
+    newTag: "1.57.4"
