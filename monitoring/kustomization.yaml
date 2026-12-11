@@ -9,6 +9,6 @@ images:
   - name: grafana/grafana
     newTag: "13.4.0"
   - name: prom/prometheus
-    newTag: "v3.16.0"
+    newTag: "v3.17.0"
   - name: registry.k8s.io/kube-state-metrics/kube-state-metrics
     newTag: "v2.21.0"
