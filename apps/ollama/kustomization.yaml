@@ -6,4 +6,4 @@ resources:
 
 images:
   - name: docker.io/ollama/ollama
-    newTag: "0.40.21"
+    newTag: "0.40.22"
