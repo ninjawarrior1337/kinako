@@ -4,6 +4,7 @@ resources:
   - 0-pvc-library.yaml
   - 0-pvc-ml-cache.yaml
   - 1-postgres-statefulset.yaml
+  - 3-postgres-upgrade-configmap.yaml
   - 1-valkey-deployment.yaml
   - 1-immich-server-deployment.yaml
   - 1-immich-ml-deployment.yaml
