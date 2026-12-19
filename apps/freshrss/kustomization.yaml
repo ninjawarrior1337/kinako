@@ -2,6 +2,7 @@ namespace: apps
 
 resources:
   - ./0-pvc-data.yaml
+  - ./4-secrets.yaml
   - ./1-deployment.yaml
   - ./2-service.yaml
   - ./3-ingress.yaml

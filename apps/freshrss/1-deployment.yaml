@@ -29,6 +29,32 @@ spec:
             # Refresh feeds at :13 and :43 past every hour
             - name: CRON_MIN
               value: "13,43"
+            # OIDC via Pocket ID
+            - name: OIDC_ENABLED
+              value: "1"
+            - name: OIDC_PROVIDER_METADATA_URL
+              value: https://id.treelar.xyz/.well-known/openid-configuration
+            - name: OIDC_SCOPES
+              value: openid email profile
+            - name: OIDC_X_FORWARDED_HEADERS
+              value: X-Forwarded-Proto X-Forwarded-Host
+            - name: OIDC_REMOTE_USER_CLAIM
+              value: preferred_username
+            - name: OIDC_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: freshrss-oidc
+                  key: OIDC_CLIENT_ID
+            - name: OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: freshrss-oidc
+                  key: OIDC_CLIENT_SECRET
+            - name: OIDC_CRYPTO_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: freshrss-oidc
+                  key: OIDC_CRYPTO_KEY
           volumeMounts:
             - name: data
               mountPath: /var/www/FreshRSS/data
