@@ -30,10 +30,13 @@ spec:
               value: immich
             - name: POSTGRES_INITDB_ARGS
               value: --data-checksums
+            # Data lives on an NFS PVC; the immich postgres image refuses non-local filesystems otherwise
+            - name: IGNORE_DATABASE_FSTYPE
+              value: "true"
           args:
             - postgres
             - -c
-            - shared_preload_libraries=vectors.so,vchord.so
+            - shared_preload_libraries=vchord.so
             - -c
             - search_path=$$user, public, vectors
             - -c

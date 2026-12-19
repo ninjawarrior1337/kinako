@@ -51,6 +51,8 @@ spec:
           volumeMounts:
             - name: library
               mountPath: /data
+            - name: cache
+              mountPath: /cache
           livenessProbe:
             httpGet:
               path: /api/server/ping
@@ -78,3 +80,5 @@ spec:
         - name: library
           persistentVolumeClaim:
             claimName: immich-library
+        - name: cache
+          emptyDir: {}
