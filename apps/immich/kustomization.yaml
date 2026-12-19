@@ -4,7 +4,6 @@ resources:
   - 0-pvc-library.yaml
   - 0-pvc-ml-cache.yaml
   - 1-postgres-statefulset.yaml
-  - 3-postgres-upgrade-configmap.yaml
   - 1-valkey-deployment.yaml
   - 1-immich-server-deployment.yaml
   - 1-immich-ml-deployment.yaml
@@ -21,6 +20,6 @@ images:
   - name: ghcr.io/immich-app/immich-machine-learning
     newTag: v4.0.0
   - name: ghcr.io/immich-app/postgres
-    newTag: 19-vectorchord1.5.0-upgrade
+    newTag: 19-vectorchord1.5.0
   - name: docker.io/valkey/valkey
     newTag: "9"
