@@ -55,9 +55,6 @@ spec:
           volumeMounts:
             - name: immich-postgres
               mountPath: /var/lib/postgresql/data
-            - name: upgrade-script
-              mountPath: /usr/local/bin/major-upgrade.sh
-              subPath: major-upgrade.sh
           resources:
             requests:
               cpu: 500m
@@ -84,10 +81,6 @@ spec:
             periodSeconds: 5
             failureThreshold: 30
       volumes:
-        - name: upgrade-script
-          configMap:
-            name: immich-postgres-upgrade
-            defaultMode: 0755
         - name: dshm
           emptyDir:
             medium: Memory
