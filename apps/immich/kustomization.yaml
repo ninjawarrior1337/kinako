@@ -16,9 +16,9 @@ resources:
 
 images:
   - name: ghcr.io/immich-app/immich-server
-    newTag: v4.0.0
+    newTag: v4.0.1
   - name: ghcr.io/immich-app/immich-machine-learning
-    newTag: v4.0.0
+    newTag: v4.0.1
   - name: ghcr.io/immich-app/postgres
     newTag: 19-vectorchord1.5.0
   - name: docker.io/valkey/valkey
