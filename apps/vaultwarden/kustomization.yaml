@@ -8,4 +8,4 @@ resources:
 
 images:
   - name: docker.io/vaultwarden/server
-    newTag: "1.37.5"
+    newTag: "1.38.0"
