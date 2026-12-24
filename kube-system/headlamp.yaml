@@ -23,6 +23,20 @@ spec:
       version: ">=0.39.0"
   interval: 1m0s
   releaseName: headlamp
+  values:
+    # The headlamp-admin binding below is managed here, not by the chart.
+    clusterRoleBinding:
+      create: false
+    config:
+      # Pocket ID public client "Kinako" (PKCE, no client secret)
+      oidc:
+        secret:
+          create: false
+        clientID: 3a77a9e9-540b-49ef-bec8-f6f2aad77a4b
+        issuerURL: https://id.treelar.xyz
+        scopes: profile,email,groups
+        callbackURL: https://headlamp.tail5158.ts.net/oidc-callback
+        usePKCE: true
 ---
 apiVersion: v1
 kind: ServiceAccount

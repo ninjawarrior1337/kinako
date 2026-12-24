@@ -1,0 +1,14 @@
+# Members of the Pocket ID "kinako-admins" group. The "oidc:" prefix comes from the
+# API server's oidc-groups-prefix flag, which is set on the k3s node.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: oidc-kinako-admins-cluster-admin
+subjects:
+  - kind: Group
+    name: oidc:kinako-admins
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io
