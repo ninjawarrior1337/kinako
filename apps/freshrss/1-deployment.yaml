@@ -60,9 +60,10 @@ spec:
               mountPath: /var/www/FreshRSS/data
             - name: extensions
               mountPath: /var/www/FreshRSS/extensions
+          # /api/ is outside OIDC; / redirects to the Pocket ID login
           readinessProbe:
             httpGet:
-              path: /
+              path: /api/
               port: http
             initialDelaySeconds: 10
             periodSeconds: 10
@@ -70,7 +71,7 @@ spec:
             failureThreshold: 3
           livenessProbe:
             httpGet:
-              path: /
+              path: /api/
               port: http
             initialDelaySeconds: 60
             periodSeconds: 15
