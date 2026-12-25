@@ -32,6 +32,13 @@
       ]
     },
     {
+      "description": "MetalLB is a vendored manifest: images must move together with its CRDs and RBAC, so upgrade by replacing metallb-system/metallb-native.yaml",
+      "enabled": false,
+      "matchPackageNames": [
+        "/^quay.io/metallb/"
+      ]
+    },
+    {
       "description": "k3s: patch releases only. Plan.spec.version drives the upgrade, so the image tag and the version must be bumped in the same PR",
       "matchPackageNames": [
         "k3s-io/k3s",
