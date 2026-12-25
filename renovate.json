@@ -32,7 +32,7 @@
       ]
     },
     {
-      "description": "MetalLB is a vendored manifest: images must move together with its CRDs and RBAC, so upgrade by replacing metallb-system/metallb-native.yaml",
+      "description": "MetalLB is a vendored manifest: images must move together with its CRDs and RBAC, so .github/workflows/update-metallb.yml updates the whole file instead",
       "enabled": false,
       "matchPackageNames": [
         "/^quay.io/metallb/"
