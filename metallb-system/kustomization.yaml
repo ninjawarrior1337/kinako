@@ -5,3 +5,4 @@ resources:
   # .github/workflows/update-metallb.yml; do not edit by hand.
   - metallb-native.yaml
   - config.yaml
+  - metrics-rbac.yaml
