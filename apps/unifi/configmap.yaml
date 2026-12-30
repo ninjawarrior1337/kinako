@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: unifi-mongo-start
+data:
+  # Replaces the image's entrypoint, which always switches to the mongodb user.
+  # maru's NFS export stores every new file as root, and MongoDB must own the
+  # files it opens (O_NOATIME), so it has to run as root in the container.
+  start.sh: |
+    #!/bin/bash
+    set -euo pipefail
+    common=(--dbpath /data/db --bind_ip 127.0.0.1 --wiredTigerCacheSizeGB 0.25)
+
+    # First start: create the UniFi user on a spare port, before enabling auth.
+    if [ ! -e /data/db/.user-created ]; then
+      mongod "${common[@]}" --port 27018 --fork --logpath /tmp/init.log
+      mongosh --quiet --port 27018 admin --eval '
+        const { MONGO_USER: user, MONGO_PASS: pwd, MONGO_DBNAME: name } = process.env;
+        const roles = ["", "_stat", "_audit", "_restore"].map((suffix) => ({
+          db: name + suffix,
+          role: "dbOwner",
+        }));
+        if (db.getUser(user)) db.dropUser(user);
+        db.createUser({ user, pwd, roles: ["clusterMonitor", ...roles] });
+      '
+      mongod --dbpath /data/db --shutdown
+      touch /data/db/.user-created
+    fi
+
+    exec mongod "${common[@]}" --port 27017 --auth

@@ -60,6 +60,13 @@
       "automerge": false
     },
     {
+      "description": "MongoDB: UniFi 10.x supports up to 8.0, and data files cannot be downgraded",
+      "matchPackageNames": [
+        "mongo"
+      ],
+      "allowedVersions": "<8.1"
+    },
+    {
       "matchUpdateTypes": [
         "minor",
         "patch",

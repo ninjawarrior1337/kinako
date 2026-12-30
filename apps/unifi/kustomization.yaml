@@ -1,0 +1,17 @@
+namespace: apps
+
+resources:
+  - ./pvc.yaml
+  - ./secret.yaml
+  - ./configmap.yaml
+  - ./deployment.yaml
+  - ./service.yaml
+  - ./scale-down.yaml
+
+images:
+  - name: lscr.io/linuxserver/unifi-network-application
+    newTag: "10.6.111"
+  - name: mongo
+    newTag: "8.0.40"
+  - name: registry.k8s.io/kubectl
+    newTag: "v1.37.2"
