@@ -22,8 +22,15 @@ spec:
         app: unifi
     spec:
       # MongoDB 5+ needs AVX, which the kinako VM's CPU does not expose.
-      nodeSelector:
-        kubernetes.io/hostname: ai
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values:
+                      - kinako
       terminationGracePeriodSeconds: 120
       initContainers:
         # Sidecar: starts before UniFi and stops after it.
