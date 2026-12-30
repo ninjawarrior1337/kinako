@@ -5,9 +5,8 @@ metadata:
   labels:
     app: unifi
   annotations:
-    # Temporary address for restoring the backup. The switch reports to
-    # 192.168.0.32, so move this there once the controller on maru is stopped.
-    metallb.io/loadBalancerIPs: 192.168.0.202
+    # The switch reports to this address and has no SSH to change it.
+    metallb.io/loadBalancerIPs: 192.168.0.32
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Local
