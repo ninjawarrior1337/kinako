@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unifi
+  labels:
+    app: unifi
+spec:
+  # `replicas` is left out on purpose so Flux does not undo manual scaling.
+  # Only needed while changing switch ports:
+  #   kubectl scale deploy/unifi -n apps --replicas=1
+  # The unifi-scale-down CronJob sets it back to 0 every night.
+  #
+  # One database on ReadWriteOnce volumes: never run two pods at once.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: unifi
+  template:
+    metadata:
+      labels:
+        app: unifi
+    spec:
+      # MongoDB 5+ needs AVX, which the kinako VM's CPU does not expose.
+      nodeSelector:
+        kubernetes.io/hostname: ai
+      terminationGracePeriodSeconds: 120
+      initContainers:
+        # Sidecar: starts before UniFi and stops after it.
+        - name: mongo
+          image: mongo
+          restartPolicy: Always
+          command: ["bash", "/scripts/start.sh"]
+          env:
+            - name: MONGO_USER
+              value: unifi
+            - name: MONGO_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: unifi-secrets
+                  key: mongo-password
+            - name: MONGO_DBNAME
+              value: unifi
+          securityContext:
+            runAsUser: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: mongo
+              mountPath: /data/db
+            - name: mongo-start
+              mountPath: /scripts
+              readOnly: true
+          # MongoDB only listens inside the pod, so check from inside too.
+          startupProbe:
+            exec:
+              command: ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/27017"]
+            periodSeconds: 5
+            failureThreshold: 60
+          resources:
+            requests:
+              cpu: 100m
+              memory: "384Mi"
+            limits:
+              cpu: 1000m
+              memory: "1Gi"
+      containers:
+        - name: unifi
+          image: lscr.io/linuxserver/unifi-network-application
+          env:
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: TZ
+              value: America/Los_Angeles
+            - name: MEM_LIMIT
+              value: "1024"
+            # Read on first start only, then stored in /config.
+            - name: MONGO_HOST
+              value: 127.0.0.1
+            - name: MONGO_PORT
+              value: "27017"
+            - name: MONGO_USER
+              value: unifi
+            - name: MONGO_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: unifi-secrets
+                  key: mongo-password
+            - name: MONGO_DBNAME
+              value: unifi
+            - name: MONGO_AUTHSOURCE
+              value: admin
+          ports:
+            - containerPort: 8443
+              name: web
+            - containerPort: 8080
+              name: inform
+            - containerPort: 3478
+              name: stun
+              protocol: UDP
+            - containerPort: 10001
+              name: discovery
+              protocol: UDP
+          volumeMounts:
+            - name: config
+              mountPath: /config
+          # No liveness probe: a backup restore takes the app down for a while.
+          readinessProbe:
+            httpGet:
+              path: /status
+              port: web
+              scheme: HTTPS
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 250m
+              memory: "1Gi"
+            limits:
+              cpu: 2000m
+              memory: "2Gi"
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: unifi-config
+        - name: mongo
+          persistentVolumeClaim:
+            claimName: unifi-mongo
+        - name: mongo-start
+          configMap:
+            name: unifi-mongo-start

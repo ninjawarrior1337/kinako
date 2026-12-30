@@ -1,0 +1,68 @@
+# Turns UniFi off every night in case it was left running.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: unifi-scale-down
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: unifi-scale-down
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["unifi"]
+    verbs: ["get"]
+  - apiGroups: ["apps"]
+    resources: ["deployments/scale"]
+    resourceNames: ["unifi"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: unifi-scale-down
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: unifi-scale-down
+subjects:
+  - kind: ServiceAccount
+    name: unifi-scale-down
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: unifi-scale-down
+spec:
+  schedule: "0 4 * * *"
+  timeZone: America/Los_Angeles
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      activeDeadlineSeconds: 300
+      ttlSecondsAfterFinished: 86400
+      template:
+        spec:
+          serviceAccountName: unifi-scale-down
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+          containers:
+            - name: kubectl
+              image: registry.k8s.io/kubectl
+              args: ["scale", "deployment/unifi", "--replicas=0"]
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: "32Mi"
+                limits:
+                  memory: "128Mi"
