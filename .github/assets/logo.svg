@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+<title id="t">kinako: a kinako-dusted mochi at the hub of a ship's helm</title>
+<g stroke-linecap="round" fill="none">
+<path d="M339.1 290.4L445.4 334.5" stroke="#4A2C1A" stroke-width="34"/>
+<path d="M448.2 335.6L464.8 342.5" stroke="#4A2C1A" stroke-width="44"/>
+<path d="M290.4 339.1L334.5 445.4" stroke="#4A2C1A" stroke-width="34"/>
+<path d="M335.6 448.2L342.5 464.8" stroke="#4A2C1A" stroke-width="44"/>
+<path d="M221.6 339.1L177.5 445.4" stroke="#4A2C1A" stroke-width="34"/>
+<path d="M176.4 448.2L169.5 464.8" stroke="#4A2C1A" stroke-width="44"/>
+<path d="M172.9 290.4L66.6 334.5" stroke="#4A2C1A" stroke-width="34"/>
+<path d="M63.8 335.6L47.2 342.5" stroke="#4A2C1A" stroke-width="44"/>
+<path d="M172.9 221.6L66.6 177.5" stroke="#4A2C1A" stroke-width="34"/>
+<path d="M63.8 176.4L47.2 169.5" stroke="#4A2C1A" stroke-width="44"/>
+<path d="M221.6 172.9L177.5 66.6" stroke="#4A2C1A" stroke-width="34"/>
+<path d="M176.4 63.8L169.5 47.2" stroke="#4A2C1A" stroke-width="44"/>
+<path d="M290.4 172.9L334.5 66.6" stroke="#4A2C1A" stroke-width="34"/>
+<path d="M335.6 63.8L342.5 47.2" stroke="#4A2C1A" stroke-width="44"/>
+<path d="M339.1 221.6L445.4 177.5" stroke="#4A2C1A" stroke-width="34"/>
+<path d="M448.2 176.4L464.8 169.5" stroke="#4A2C1A" stroke-width="44"/>
+<circle cx="256" cy="256" r="166" stroke="#4A2C1A" stroke-width="46"/>
+<path d="M339.1 290.4L445.4 334.5" stroke="#2F8F83" stroke-width="16"/>
+<path d="M448.2 335.6L464.8 342.5" stroke="#2F8F83" stroke-width="24"/>
+<path d="M290.4 339.1L334.5 445.4" stroke="#2F8F83" stroke-width="16"/>
+<path d="M335.6 448.2L342.5 464.8" stroke="#2F8F83" stroke-width="24"/>
+<path d="M221.6 339.1L177.5 445.4" stroke="#2F8F83" stroke-width="16"/>
+<path d="M176.4 448.2L169.5 464.8" stroke="#2F8F83" stroke-width="24"/>
+<path d="M172.9 290.4L66.6 334.5" stroke="#2F8F83" stroke-width="16"/>
+<path d="M63.8 335.6L47.2 342.5" stroke="#2F8F83" stroke-width="24"/>
+<path d="M172.9 221.6L66.6 177.5" stroke="#2F8F83" stroke-width="16"/>
+<path d="M63.8 176.4L47.2 169.5" stroke="#2F8F83" stroke-width="24"/>
+<path d="M221.6 172.9L177.5 66.6" stroke="#2F8F83" stroke-width="16"/>
+<path d="M176.4 63.8L169.5 47.2" stroke="#2F8F83" stroke-width="24"/>
+<path d="M290.4 172.9L334.5 66.6" stroke="#2F8F83" stroke-width="16"/>
+<path d="M335.6 63.8L342.5 47.2" stroke="#2F8F83" stroke-width="24"/>
+<path d="M339.1 221.6L445.4 177.5" stroke="#2F8F83" stroke-width="16"/>
+<path d="M448.2 176.4L464.8 169.5" stroke="#2F8F83" stroke-width="24"/>
+<circle cx="256" cy="256" r="166" stroke="#2F8F83" stroke-width="28"/>
+</g>
+<path d="M148 276C146 206 194 160 256 160S366 206 364 276C363 324 322 342 256 342S149 324 148 276Z" fill="#FFF4DC" stroke="#4A2C1A" stroke-width="10"/>
+<path d="M153 268C154 208 198 165 256 165S358 208 359 268C346 288 330 266 314 280S284 300 266 280S232 270 216 286S172 290 153 268Z" fill="#D9A24A"/>
+<circle cx="227" cy="192" r="3.5" fill="#A8702A"/>
+<circle cx="280" cy="186" r="3.5" fill="#A8702A"/>
+<circle cx="262" cy="209" r="3.5" fill="#A8702A"/>
+<circle cx="184" cy="220" r="3.5" fill="#A8702A"/>
+<circle cx="244" cy="244" r="3.5" fill="#A8702A"/>
+<circle cx="277" cy="254" r="3.5" fill="#A8702A"/>
+<circle cx="268" cy="211" r="3.5" fill="#A8702A"/>
+<circle cx="314" cy="203" r="3.5" fill="#A8702A"/>
+<circle cx="225" cy="244" r="3.5" fill="#A8702A"/>
+<circle cx="204" cy="225" r="3.5" fill="#A8702A"/>
+<circle cx="279" cy="209" r="3.5" fill="#A8702A"/>
+<circle cx="264" cy="185" r="3.5" fill="#A8702A"/>
+<circle cx="285" cy="213" r="3.5" fill="#A8702A"/>
+<circle cx="226" cy="226" r="3.5" fill="#A8702A"/>
+<circle cx="248" cy="203" r="3.5" fill="#A8702A"/>
+<circle cx="304" cy="235" r="3.5" fill="#A8702A"/>
+<circle cx="215" cy="225" r="3.5" fill="#A8702A"/>
+<circle cx="260" cy="248" r="3.5" fill="#A8702A"/>
+<circle cx="293" cy="202" r="3.5" fill="#A8702A"/>
+<circle cx="243" cy="239" r="3.5" fill="#A8702A"/>
+<circle cx="200" cy="218" r="3.5" fill="#A8702A"/>
+<circle cx="181" cy="232" r="3.5" fill="#A8702A"/>
+<g fill="#4A2C1A"><circle cx="222" cy="305" r="7"/><circle cx="290" cy="305" r="7"/></g><path d="M244 310Q256 322 268 310" fill="none" stroke="#4A2C1A" stroke-width="5" stroke-linecap="round"/>
+</svg>
