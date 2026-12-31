@@ -12,6 +12,7 @@ spec:
     metadata:
       labels:
         app: halation-minecraft
+        minecraft-server: "true"
     spec:
       securityContext:
         runAsUser: 1000
