@@ -2,3 +2,4 @@ resources:
   - ./pvc.yaml
   - ./statefulset.yaml
   - ./service.yaml
+  - ./netpol.yaml

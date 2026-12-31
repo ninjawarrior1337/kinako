@@ -1,5 +1,4 @@
 resources:
-  - ./netpol.yaml
   - ./router
   - ./vanilla
   - ./halation
