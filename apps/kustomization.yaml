@@ -1,7 +1,6 @@
 namespace: apps
 resources:
   - ns.yaml
-  - ./minecraft
   - ./ollama
   - ./immich
   - ./uptime-kuma

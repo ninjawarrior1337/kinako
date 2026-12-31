@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: minecraft
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+  annotations:
+    # Deleting the namespace would delete the world PVCs with it.
+    kustomize.toolkit.fluxcd.io/prune: disabled
