@@ -40,9 +40,6 @@ spec:
   type: LoadBalancer
   externalTrafficPolicy: Local
   ports:
-  - targetPort: web
-    name: web
-    port: 8080
   - targetPort: proxy
     name: proxy
     port: 25565
@@ -65,6 +62,9 @@ spec:
     metadata:
       labels:
         run: mc-router
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
     spec:
       serviceAccountName: mc-router
       containers:
@@ -73,6 +73,7 @@ spec:
         args:
           - "--api-binding"
           - ":8080"
+          - "--metrics-backend=prometheus"
           - "--in-kube-cluster"
           - "--auto-scale-up"
           - "--auto-scale-down"
