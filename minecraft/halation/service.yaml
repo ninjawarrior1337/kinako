@@ -5,6 +5,8 @@ metadata:
     "mc-router.itzg.me/externalServerName": "halation.mc.treelar.xyz"
     "mc-router.itzg.me/autoScaleUp": "true"
     "mc-router.itzg.me/autoScaleDown": "true"
+    # Modded startup takes about 80s; the default wait is 60s.
+    "mc-router.itzg.me/autoScaleWaitTimeout": "3m"
   name: halation-minecraft
 spec:
   ports:
