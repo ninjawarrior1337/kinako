@@ -1,0 +1,93 @@
+---
+# Blast-radius containment for every Minecraft JVM: nothing reaches it except
+# mc-router, and it can only reach DNS plus public HTTPS (Mojang auth, NeoForge
+# maven, Modrinth CDN and git.treelar.xyz for packwiz).
+# Selects every pod here except mc-router, so new servers are covered
+# automatically. Policies add up: give a server extra access in its own policy.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: minecraft-servers
+spec:
+  podSelector:
+    matchExpressions:
+      - key: run
+        operator: NotIn
+        values:
+          - mc-router
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              run: mc-router
+      ports:
+        - protocol: TCP
+          port: 25565
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Public internet only: no LAN, pod/service CIDRs, tailnet or link-local.
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+      ports:
+        - protocol: TCP
+          port: 443
+---
+# mc-router is internet-facing and can scale servers. Players may reach 25565;
+# 8080 serves metrics but also an unauthenticated route API, so only Prometheus may.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mc-router
+spec:
+  podSelector:
+    matchLabels:
+      run: mc-router
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 25565
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app: prometheus
+      ports:
+        - protocol: TCP
+          port: 8080
+  egress:
+    - to:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 25565
+    # Kubernetes API on the control-plane node (kinako). If this address is wrong,
+    # servers stop waking up and going to sleep.
+    - to:
+        - ipBlock:
+            cidr: 192.168.0.65/32
+      ports:
+        - protocol: TCP
+          port: 6443
