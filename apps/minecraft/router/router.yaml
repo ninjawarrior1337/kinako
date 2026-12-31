@@ -8,7 +8,7 @@ metadata:
 # the whole pod template, which is enough to run a privileged pod and take a node.
 # mc-router tries patch first, then falls back to statefulsets/scale and logs a
 # "Patch operation forbidden" warning on each scaling; that warning is expected.
-# New autoscaled servers must be added to resourceNames.
+# Scale covers every StatefulSet in this namespace, so new servers need no change here.
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -22,7 +22,6 @@ rules:
   verbs: ["watch","list"]
 - apiGroups: ["apps"]
   resources: ["statefulsets/scale"]
-  resourceNames: ["vanilla-minecraft","halation-minecraft"]
   verbs: ["get","update"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
