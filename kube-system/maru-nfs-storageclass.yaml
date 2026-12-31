@@ -25,3 +25,18 @@ volumeBindingMode: Immediate
 allowVolumeExpansion: true
 mountOptions:
   - nfsvers=4.1
+---
+# Same share, but deleting a claim keeps its data on the NAS.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: maru-nfs-csi-retain
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: nfs-server.kube-system.svc.cluster.local
+  share: /mnt/Storage/k8s
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+allowVolumeExpansion: true
+mountOptions:
+  - nfsvers=4.1

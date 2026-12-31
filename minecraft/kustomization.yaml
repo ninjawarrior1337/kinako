@@ -1,4 +1,6 @@
+namespace: minecraft
 resources:
+  - ./ns.yaml
   - ./router
   - ./vanilla
   - ./halation
