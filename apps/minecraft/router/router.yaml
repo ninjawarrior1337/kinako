@@ -4,32 +4,38 @@ kind: ServiceAccount
 metadata:
   name: mc-router
 ---
+# Least privilege: never grant patch/update on statefulsets themselves. That covers
+# the whole pod template, which is enough to run a privileged pod and take a node.
+# mc-router tries patch first, then falls back to statefulsets/scale and logs a
+# "Patch operation forbidden" warning on each scaling; that warning is expected.
+# New autoscaled servers must be added to resourceNames.
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
+kind: Role
 metadata:
-  name: services-watcher
+  name: mc-router
 rules:
 - apiGroups: [""]
   resources: ["services"]
   verbs: ["watch","list"]
 - apiGroups: ["apps"]
   resources: ["statefulsets"]
-  verbs: ["watch","list","patch"]
+  verbs: ["watch","list"]
 - apiGroups: ["apps"]
   resources: ["statefulsets/scale"]
-  verbs: ["get"]
+  resourceNames: ["vanilla-minecraft","halation-minecraft"]
+  verbs: ["get","update"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+kind: RoleBinding
 metadata:
-  name: mc-router-services-watcher
+  name: mc-router
 subjects:
 - kind: ServiceAccount
   name: mc-router
-  namespace: default
+  namespace: apps
 roleRef:
-  kind: ClusterRole
-  name: services-watcher
+  kind: Role
+  name: mc-router
   apiGroup: rbac.authorization.k8s.io
 ---
 apiVersion: v1
@@ -80,6 +86,12 @@ spec:
           - "--auto-scale-down-after=1h"
           - "--auto-scale-asleep-motd=§7Server is sleeping §8» §eJoin to wake it up!"
           - "--auto-scale-loading-motd=§7Server is starting up §8» §aPlease wait..."
+        env:
+        # The Role is namespaced, so only watch this namespace.
+        - name: KUBE_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
         ports:
         - name: proxy
           containerPort: 25565
