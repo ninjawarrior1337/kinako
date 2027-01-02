@@ -1,0 +1,19 @@
+# Hubble UI itself is installed by the cilium Helm release, which Flux does not manage yet.
+# It has no login of its own, so keep it tailnet-only (no Funnel or Cloudflare).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hubble
+  namespace: kube-system
+  annotations:
+    tailscale.com/proxy-group: web-proxies
+spec:
+  ingressClassName: tailscale
+  tls:
+    - hosts:
+        - hubble
+  defaultBackend:
+    service:
+      name: hubble-ui
+      port:
+        number: 80
