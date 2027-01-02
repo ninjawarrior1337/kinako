@@ -83,11 +83,22 @@ spec:
       ports:
         - protocol: TCP
           port: 25565
-    # Kubernetes API on the control-plane node (kinako). If this address is wrong,
-    # servers stop waking up and going to sleep.
-    - to:
-        - ipBlock:
-            cidr: 192.168.0.65/32
-      ports:
-        - protocol: TCP
-          port: 6443
+---
+# Adds the Kubernetes API to mc-router's egress above, so it can wake servers and
+# put them to sleep. Cilium tracks the API server's address for this entity.
+# 6443 is the API server's own port, which policy sees instead of the Service's 443.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: mc-router-kube-apiserver
+spec:
+  endpointSelector:
+    matchLabels:
+      run: mc-router
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "6443"
+              protocol: TCP
