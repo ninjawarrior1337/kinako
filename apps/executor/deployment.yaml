@@ -29,6 +29,10 @@ spec:
               value: America/Los_Angeles
             - name: BETTER_AUTH_URL
               value: https://executor.tail5158.ts.net
+            - name: DO_NOT_TRACK
+              value: "1"
+            - name: EXECUTOR_DISABLE_ANALYTICS
+              value: "1"
           volumeMounts:
             - name: data
               mountPath: /app/data
